@@ -4,14 +4,18 @@ import { Select } from './components/Select'
 import { BalanceTrendChart } from './features/dashboard/BalanceTrendChart'
 import { SpendingBreakdownChart } from './features/dashboard/SpendingBreakdownChart'
 import { SummaryCards } from './features/dashboard/SummaryCards'
+import { TransactionsTable } from './features/transactions/TransactionsTable'
 import { useTheme } from './hooks/useTheme'
+import { uniqueCategories } from './lib/finance'
 import { useAppDispatch, useAppState } from './state/appState'
 import type { Role } from './types'
 
 function App() {
-  const { role, transactions } = useAppState()
+  const { role, transactions, filter } = useAppState()
   const dispatch = useAppDispatch()
   const { theme, setTheme } = useTheme()
+
+  const categories = uniqueCategories(transactions)
 
   function setRole(next: Role) {
     dispatch({ type: 'role/set', role: next })
@@ -86,6 +90,19 @@ function App() {
             <BalanceTrendChart transactions={transactions} />
           </div>
           <SpendingBreakdownChart transactions={transactions} />
+        </div>
+
+        <div className="mt-4">
+          <TransactionsTable
+            role={role}
+            transactions={transactions}
+            filter={filter}
+            categories={categories}
+            onFilterChange={(next) => dispatch({ type: 'filter/set', filter: next })}
+            onAdd={(t) => dispatch({ type: 'transactions/add', transaction: t })}
+            onUpdate={(t) => dispatch({ type: 'transactions/update', transaction: t })}
+            onRemove={(id) => dispatch({ type: 'transactions/remove', id })}
+          />
         </div>
       </main>
     </div>
