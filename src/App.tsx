@@ -1,12 +1,15 @@
 import { RotateCcw, UserCog } from 'lucide-react'
 import { Button } from './components/Button'
 import { Select } from './components/Select'
+import { BalanceTrendChart } from './features/dashboard/BalanceTrendChart'
+import { SpendingBreakdownChart } from './features/dashboard/SpendingBreakdownChart'
+import { SummaryCards } from './features/dashboard/SummaryCards'
 import { useTheme } from './hooks/useTheme'
 import { useAppDispatch, useAppState } from './state/appState'
 import type { Role } from './types'
 
 function App() {
-  const { role } = useAppState()
+  const { role, transactions } = useAppState()
   const dispatch = useAppDispatch()
   const { theme, setTheme } = useTheme()
 
@@ -76,11 +79,13 @@ function App() {
           </Select>
         </div>
 
-        <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 dark:ring-zinc-800">
-          <div className="text-base font-semibold">Dashboard</div>
-          <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-            Next commits add summary cards, charts, transactions and insights.
-          </p>
+        <SummaryCards transactions={transactions} />
+
+        <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
+          <div className="lg:col-span-2">
+            <BalanceTrendChart transactions={transactions} />
+          </div>
+          <SpendingBreakdownChart transactions={transactions} />
         </div>
       </main>
     </div>
