@@ -4,6 +4,7 @@ import { Select } from './components/Select'
 import { BalanceTrendChart } from './features/dashboard/BalanceTrendChart'
 import { SpendingBreakdownChart } from './features/dashboard/SpendingBreakdownChart'
 import { SummaryCards } from './features/dashboard/SummaryCards'
+import { InsightsPanel } from './features/insights/InsightsPanel'
 import { TransactionsTable } from './features/transactions/TransactionsTable'
 import { useTheme } from './hooks/useTheme'
 import { uniqueCategories } from './lib/finance'
@@ -92,18 +93,26 @@ function App() {
           <SpendingBreakdownChart transactions={transactions} />
         </div>
 
-        <div className="mt-4">
-          <TransactionsTable
-            role={role}
-            transactions={transactions}
-            filter={filter}
-            categories={categories}
-            onFilterChange={(next) => dispatch({ type: 'filter/set', filter: next })}
-            onAdd={(t) => dispatch({ type: 'transactions/add', transaction: t })}
-            onUpdate={(t) => dispatch({ type: 'transactions/update', transaction: t })}
-            onRemove={(id) => dispatch({ type: 'transactions/remove', id })}
-          />
+        <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
+          <div className="lg:col-span-2">
+            <TransactionsTable
+              role={role}
+              transactions={transactions}
+              filter={filter}
+              categories={categories}
+              onFilterChange={(next) => dispatch({ type: 'filter/set', filter: next })}
+              onAdd={(t) => dispatch({ type: 'transactions/add', transaction: t })}
+              onUpdate={(t) => dispatch({ type: 'transactions/update', transaction: t })}
+              onRemove={(id) => dispatch({ type: 'transactions/remove', id })}
+            />
+          </div>
+          <InsightsPanel transactions={transactions} />
         </div>
+
+        <footer className="mt-8 border-t pt-4 text-xs text-zinc-500 dark:text-zinc-500">
+          Tip: switch to <span className="font-medium text-zinc-700 dark:text-zinc-300">Admin</span>{' '}
+          to add/edit transactions. Data is stored in your browser.
+        </footer>
       </main>
     </div>
   )
